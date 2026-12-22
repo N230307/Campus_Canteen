@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RGUKT Campus Canteen — Interactive JS Lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#home" class="logo">RGUKT Canteen</a>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#variables">Variables & Scope</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#triggers">Event Triggers</a></li>
+            <li><a href="#popups">Popup Boxes</a></li>
+            <li><a href="#canteen-app">Menu & Cart</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 1. Home Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <span class="badge">WT LAB TASK – 03</span>
+        <h1>Campus Canteen Ordering System</h1>
+        <p>
+          An interactive web application demonstrating JavaScript variables,
+          scope, functions, browser events, programmatic event triggers, and
+          popup boxes in a real-time canteen storefront.
+        </p>
+        <div class="btn-group">
+          <a href="#canteen-app" class="btn">Order Food Now</a>
+          <a href="#variables" class="btn btn-outline">Explore JS Concepts</a>
+        </div>
+        <div id="welcome-banner" class="output-box" style="margin-top: 1.5rem">
+          Status: Waiting for IIFE initialization...
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JavaScript Variables & Scope -->
+    <section id="variables" class="section-alt">
+      <div class="container">
+        <h2>Module 1: JavaScript Variables & Scope</h2>
+        <p>
+          Variables act as named containers for data, while scope determines
+          where those variables can be accessed.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Variable Declarations</h3>
+            <p>
+              <strong>var:</strong> Function/globally scoped, allows
+              reassignment and redeclaration.
+            </p>
+            <p><strong>let:</strong> Block-scoped, allows reassignment.</p>
+            <p>
+              <strong>const:</strong> Block-scoped constant binding, cannot be
+              reassigned.
+            </p>
+            <pre><code>var canteenName = "Campus Canteen";
+let cartItems = 5;
+const gstRate = 5;</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>Types of Scope</h3>
+            <p>
+              <strong>Global Scope:</strong> Accessible anywhere in the script.
+            </p>
+            <p>
+              <strong>Function & Block Scope:</strong> Restricted to functions
+              or <code>{}</code> blocks.
+            </p>
+            <p>
+              <strong>Lexical Scope:</strong> Inner functions access outer
+              function variables.
+            </p>
+            <pre><code>function cart() {
+  let total = 500;
+  function displayTotal() {
+    console.log(total);
+  }
+  displayTotal();
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="demo-bar">
+          <button id="exploreScopeBtn">Explore Variable Scope</button>
+        </div>
+        <div id="scopeOutput" class="output-box">
+          Click "Explore Variable Scope" to run activities & view results (also
+          logged to Console).
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. JavaScript Functions -->
+    <section id="functions">
+      <div class="container">
+        <h2>Module 2: JavaScript Functions</h2>
+        <p>
+          Reusable blocks of code designed to perform specific canteen
+          calculations and UI actions when invoked.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Declaration & Expression</h3>
+            <pre><code>// Function Declaration
+function calculateTotal(price, qty) {
+  return price * qty;
+}
+
+// Function Expression
+const calculateGST = function(amount) {
+  return amount * 0.05;
+};</code></pre>
+          </div>
+
+          <div class="card">
+            <h3>Arrow, Anonymous & IIFE</h3>
+            <pre><code>// Arrow Function
+const calculateDiscount = (amt) => amt * 0.10;
+
+// IIFE (Runs on load)
+(function() {
+  console.log("Canteen Initialized");
+})();</code></pre>
+          </div>
+        </div>
+
+        <div class="demo-bar">
+          <button id="btnFuncDecl">Execute Function Declaration</button>
+          <button id="btnFuncExpr">Execute Function Expression</button>
+          <button id="btnArrowFunc">Execute Arrow Function</button>
+          <button id="btnAnonFunc">Execute Anonymous Function</button>
+          <button id="btnIIFE">Execute IIFE Demo</button>
+        </div>
+        <div id="functionOutput" class="output-box">
+          Click any function button above to inspect parameter and return value
+          outputs.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JavaScript Events -->
+    <section id="events" class="section-alt">
+      <div class="container">
+        <h2>Module 3: JavaScript Events</h2>
+        <p>
+          Browser actions such as mouse interactions, keyboard presses, form
+          submissions, and window resizing.
+        </p>
+
+        <div class="grid">
+          <div class="card" id="mouseDemoCard">
+            <h3>Mouse Events Sandbox</h3>
+            <p>
+              Hover over this card (<code>mouseover</code> /
+              <code>mouseout</code>), or single/double-click the button below.
+            </p>
+            <button id="mouseTestBtn">Test Mouse Events</button>
+          </div>
+
+          <div class="card">
+            <h3>Keyboard Events Sandbox</h3>
+            <p>
+              Type below to test <code>keydown</code>, <code>keyup</code>, and
+              <code>input</code> events live.
+            </p>
+            <input
+              type="text"
+              id="keyboardTestInput"
+              placeholder="Press keys here..."
+            />
+            <button id="keyboardTestBtn" style="margin-top: 0.75rem">
+              Keyboard Events Info
+            </button>
+          </div>
+
+          <div class="card">
+            <h3>Form Events Sandbox</h3>
+            <form id="demoOrderForm">
+              <input
+                type="text"
+                id="demoCustomerField"
+                placeholder="Focus & blur to validate name..."
+                required
+              />
+              <button
+                type="submit"
+                id="formTestBtn"
+                style="margin-top: 0.75rem"
+              >
+                Test Form Events
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="eventOutput" class="output-box">
+          Interact with the Mouse, Keyboard, or Form cards above to see live
+          event logs.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. JavaScript Event Triggers -->
+    <section id="triggers">
+      <div class="container">
+        <h2>Module 4: JavaScript Event Triggers & Handling</h2>
+        <p>
+          Associating handlers via inline attributes, DOM properties,
+          <code>addEventListener()</code>, and programmatically firing events.
+        </p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Event Handling Methods</h3>
+            <p>
+              Demonstrating inline <code>onclick</code>, DOM
+              <code>.onclick</code> property, and
+              <code>removeEventListener()</code>.
+            </p>
+            <div class="btn-group">
+              <button onclick="inlineTriggerHandler()">Inline Handler</button>
+              <button id="domPropBtn">DOM Property</button>
+              <button id="removeListenerBtn" class="btn-outline">
+                Remove Event Listener
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Programmatic Triggers & CustomEvent</h3>
+            <p>
+              Trigger another button via <code>.click()</code> or broadcast data
+              with <code>CustomEvent</code>.
+            </p>
+            <div class="btn-group">
+              <button id="triggerEventBtn">Trigger Event</button>
+              <button id="autoAddBtn">Auto Add to Cart</button>
+              <button id="customEventBtn">Generate Custom Event</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="triggerOutput" class="output-box">
+          Click any trigger button to test programmatic clicks and custom event
+          listeners.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JavaScript Popup Boxes -->
+    <section id="popups" class="section-alt">
+      <div class="container">
+        <h2>Module 5: JavaScript Popup Boxes</h2>
+        <p>
+          Browser dialog boxes for displaying notifications, confirming orders,
+          and collecting user input.
+        </p>
+
+        <div class="demo-bar">
+          <button id="alertBoxBtn">Alert Box</button>
+          <button id="confirmOrderBtn">Confirm Order</button>
+          <button id="promptNameBtn">Enter Customer Name</button>
+        </div>
+        <div id="popupOutput" class="output-box">
+          Customer Name: Not entered yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Mini Application: Food Menu & Shopping Cart -->
+    <section id="canteen-app">
+      <div class="container">
+        <h2>Mini Application: Food Menu & Shopping Cart</h2>
+        <p>
+          Search food items, add them to your cart, adjust quantities, apply
+          discounts, and place your canteen order.
+        </p>
+
+        <div class="app-layout">
+          <!-- Left Column: Search & Food Menu -->
+          <div>
+            <div class="search-bar">
+              <input
+                type="text"
+                id="foodSearchInput"
+                placeholder="Search food menu (e.g., Biryani, Dosa, Juice)..."
+              />
+            </div>
+            <div id="foodMenuGrid" class="grid">
+              <!-- Food cards rendered dynamically by script.js -->
+            </div>
+          </div>
+
+          <!-- Right Column: Shopping Cart & Billing -->
+          <aside class="card cart-panel" id="cartContainer">
+            <h3>Your Shopping Cart</h3>
+            <p id="cartCustomerDisplay" class="badge">Guest Student</p>
+
+            <div id="cartItemsList">
+              <p>Your cart is currently empty.</p>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="discount-box">
+              <label for="discountSelect">Student Discount:</label>
+              <select id="discountSelect">
+                <option value="0">No Discount (0%)</option>
+                <option value="10">Campus Student Offer (10%)</option>
+                <option value="15">Combo Meal Deal (15%)</option>
+              </select>
+            </div>
+
+            <div class="bill-summary">
+              <div class="bill-row">
+                <span>Subtotal:</span>
+                <span id="billSubtotal">₹0.00</span>
+              </div>
+              <div class="bill-row">
+                <span>Discount:</span>
+                <span id="billDiscount">-₹0.00</span>
+              </div>
+              <div class="bill-row">
+                <span>GST (5%):</span>
+                <span id="billGST">₹0.00</span>
+              </div>
+              <div class="bill-row bill-total">
+                <span>Final Bill:</span>
+                <span id="billTotal">₹0.00</span>
+              </div>
+            </div>
+
+            <button id="placeOrderBtn" style="width: 100%; margin-top: 1rem">
+              Place Order
+            </button>
+            <div
+              id="cartNotification"
+              class="output-box"
+              style="margin-top: 1rem; font-size: 0.85rem"
+            >
+              Cart notifications will appear here.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 1rem;
+        "
+      >
+        <p>
+          <strong>RGUKT Campus Canteen Ordering System</strong> — WT Lab Task 03
+        </p>
+        <p id="windowInfo">
+          Inspect Console (Ctrl + Shift + I) for detailed logs.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
