@@ -453,3 +453,34 @@ footer p {
     padding: 2.75rem 0;
   }
 }
+/* =========================================
+   12. Lab Extension: Library Enhancements
+   ========================================= */
+.hero-section {
+  background: linear-gradient(135deg, #fff7ed 0%, #ecfdf5 100%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.typed-wrapper {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  min-height: 2.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.typed-cursor {
+  color: var(--brand-secondary);
+  font-weight: 700;
+}
+
+#foodMenuGrid .card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#foodMenuGrid .card h3,
+#foodMenuGrid .card .food-price,
+#foodMenuGrid .card .add-to-cart-btn {
+  transform: translateZ(20px);
+}
